@@ -104,6 +104,6 @@ recording interval ranged from 18.09 to 19.78, 15.66 to 16.23, and 10.47 to
 performed.
 
 “Misses” counts missed frame deadlines; “Dropped slots” sums frame-drop event
-values; “Audio interruptions” counts PCM gaps of at least 20 ms. The CI job runs
+values; “Audio interruptions” counts PCM gaps of at least 20 ms. The trials ran
 the recording benchmark with `nix develop --command sbcl --script
 bench/realtime.lisp` in a 130-column-by-34-row pseudo-terminal.

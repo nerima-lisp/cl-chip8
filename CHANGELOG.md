@@ -48,9 +48,8 @@ All notable changes to this project are documented here. The format follows
 - Added Timendus conformance coverage and optional chip8Archive corpus
   compatibility checks. The Nix check supplies both ROM sets and verifies
   generated ROM database data against the checked-in file.
-- Added a realtime pacing benchmark and CI jobs for realtime measurements.
-  Measurement jobs run only on pushes to `verify/**` and `workflow_dispatch` events.
-  CI also compiles `bench/realtime.lisp` under a compiler-warning gate.
+- Added a realtime pacing benchmark. CI compiles `bench/realtime.lisp` under a
+  compiler-warning gate.
 - Added the `chip8-platform` type, `chip8-platform-p`, `find-chip8-platform`, and
   the `chip8-platform-name`, `chip8-platform-memory-size`,
   `chip8-platform-resolutions`, `chip8-platform-font-sets`,
