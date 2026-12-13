@@ -56,21 +56,12 @@ jobs:
       - name: Verify the tagged tree
         run: nix flake check --print-build-logs
 
-      - name: Extract changelog entry
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          version="${RELEASE_TAG#v}"
-          awk -v tag="$version" '
-            index($0, "## [" tag "]") == 1 { found=1; print; next }
-            found && /^## \[/ { exit }
-            found { print }
-          ' CHANGELOG.md > release-notes.md
-          test -s release-notes.md
-
-      - name: Publish release
+      # Creates the release as an empty draft. The GitHub Release description
+      # is the only canonical changelog in this org, so this workflow produces
+      # no body: the maintainer writes one and publishes the draft. Until
+      # then the draft appears neither under "Latest release" nor in the
+      # default output of `gh release list`.
+      - name: Create draft release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
-          body_path: release-notes.md
-          draft: false
+          draft: true

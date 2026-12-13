@@ -10,7 +10,13 @@
     };
 
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.6.1";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -43,14 +49,12 @@
       url = "github:nerima-lisp/cl-boundary-kit/v2.3.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.cl-weave.follows = "cl-weave";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
     cl-date-kit = {
       url = "github:nerima-lisp/cl-date-kit/v1.1.1";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
@@ -72,7 +76,6 @@
     cl-weave = {
       url = "github:nerima-lisp/cl-weave/v1.3.0";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.cl-nix-forge.follows = "cl-nix-forge";
       inputs.paredit-cli.follows = "paredit-cli";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
@@ -133,6 +136,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-tty-kit,
       cl-cli,
       cl-concurrent-kit,
@@ -339,6 +343,7 @@
       killAfterSeconds = 30;
 
       docs.root = ./docs;
+      docs.orgsite = orgsite;
 
       treefmt.evalModule = treefmt-nix.lib.evalModule;
 

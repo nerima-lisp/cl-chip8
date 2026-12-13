@@ -81,7 +81,7 @@ machine's memory.")
 that does not match any known or implemented CHIP-8 instruction. cl-chip8
 implements the original CHIP-8 set only, so SUPER-CHIP and XO-CHIP opcodes
 reach this condition -- except those absorbed by the 0NNN SYS catch-all,
-which are silently ignored instead. See docs/src/reference/compatibility.md
+which are silently ignored instead. See docs/src/reference/compatibility.org
 for the opcode-by-opcode split.")
 
 (define-chip8-condition

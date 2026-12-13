@@ -1,0 +1,12 @@
+#+TITLE: cl-chip8
+An SBCL-only [[https://en.wikipedia.org/wiki/CHIP-8][CHIP-8]] interpreter for the terminal. See the repository [[https://github.com/nerima-lisp/cl-chip8#readme][README]] for the feature overview.
+
+From a checkout with Nix installed:
+
+#+begin_src sh
+nix run .#cl-chip8 -- path/to/rom.ch8
+#+end_src
+
+The flake provides =x86_64-linux= and =aarch64-darwin= outputs. On other systems, load the system through SBCL and ASDF directly. See [[file:getting-started.org][Getting Started]] for both routes.
+
+Start with [[file:getting-started.org][Getting Started]], then read [[file:guide/core-concepts.org][Core Concepts]], the [[file:guide/terminal.org][Terminal guide]], or the [[file:reference/api.org][API reference]]. Compatibility limits and the development workflow are documented separately.
