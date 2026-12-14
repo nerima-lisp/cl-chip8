@@ -1,5 +1,5 @@
 #+TITLE: cl-chip8
-[[https://github.com/nerima-lisp/cl-chip8/actions/workflows/ci.yml][https://github.com/nerima-lisp/cl-chip8/actions/workflows/ci.yml/badge.svg?branch=main]] [[file:LICENSE][https://img.shields.io/badge/license-MIT-blue.svg]] [[https://nerima-lisp.github.io/cl-chip8/][https://img.shields.io/badge/docs-orgsite-0a7a5a]]
+[[https://github.com/nerima-lisp/cl-chip8/actions/workflows/ci.yml][https://github.com/nerima-lisp/cl-chip8/actions/workflows/ci.yml/badge.svg?branch=main]] [[file:LICENSE][https://img.shields.io/badge/License-MIT-blue.svg]] [[https://nerima-lisp.github.io/cl-chip8/][https://img.shields.io/badge/docs-orgsite-0a7a5a]]
 
 =cl-chip8= is an SBCL-only [[https://en.wikipedia.org/wiki/CHIP-8][CHIP-8]] interpreter for the terminal. The current development tree supports CHIP-8, SUPER-CHIP, and XO-CHIP platform profiles, ROM-specific compatibility data, TOML configuration, structured logging, metrics, PCM or terminal-bell audio, and headless execution helpers.
 
