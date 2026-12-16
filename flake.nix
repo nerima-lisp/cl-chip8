@@ -409,6 +409,16 @@
           apps = {
             default = audioApp;
             cl-chip8 = audioApp;
+            test = {
+              type = "app";
+              program = toString (
+                ctx.pkgs.writeShellScript "cl-chip8-test" (''
+                  export CHIP8_TIMENDUS_DIR=${timendus-chip8-test-suite}/bin
+                  export CL_CHIP8_ROM_CORPUS=${chip8archive}
+                  exec ${ctx.generated.apps.test.program} "$@"
+                '')
+              );
+            };
           };
 
           checks.default = ctx.generated.checks.default.overrideAttrs (old: {
